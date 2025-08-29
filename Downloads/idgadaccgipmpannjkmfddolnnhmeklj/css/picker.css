@@ -1,0 +1,168 @@
+#picker-container {
+  all: initial;
+  padding: 10px;
+  background: white;
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  border: solid 1px #eee;
+  padding: 8px 20px;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  box-shadow: rgb(0 0 0 / 25%) 0px 54px 55px, rgb(0 0 0 / 12%) 0px -12px 30px, rgb(0 0 0 / 12%) 0px 4px 6px, rgb(0 0 0 / 17%) 0px 12px 13px, rgb(0 0 0 / 9%) 0px -3px 5px;
+}
+
+.picking {
+  display: none;
+}
+
+.picking a {
+  color: #106ba3;
+  /* obtained from dashboard css */
+  text-decoration: underline;
+}
+
+#picker-container.pick-on .picking-on {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding: 10px;
+}
+
+.selector-text {
+  font-family: monospace;
+  margin: 5px;
+  display: inline-block;
+  overflow-x: auto;
+  max-width: 250px;
+}
+
+/* btn classes borrowed from text blaze dashboard Mui button */
+
+.btn {
+  display: inline-flex;
+  -webkit-box-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0px;
+  border: 0px;
+  margin: 5px;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+  appearance: none;
+  text-decoration: none;
+  text-transform: none;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 1px;
+  min-width: 64px;
+  padding: 6px 16px;
+  border-radius: 4px;
+}
+
+.cancel-btn {
+  /* Outlined variant */
+  background: #fff;
+  color: rgb(1 172 192);
+}
+
+.success-btn {
+  /* Contained variant */
+  color: #fff;
+  background-color: rgb(1 172 192);
+  box-shadow: rgb(0 0 0 / 20%) 0px 3px 1px -2px, rgb(0 0 0 / 14%) 0px 2px 2px 0px, rgb(0 0 0 / 12%) 0px 1px 5px 0px;
+  display: none;
+}
+
+.logo-img {
+  width: 40px;
+}
+
+.drag-handle-text {
+  width: 14px;
+  margin-right: 8px;
+  height: 20px;
+  /* Two columns and three rows of grey circles */
+  background-image: radial-gradient(circle, grey 1px, transparent 2px);
+  background-size: 50% 33.33%;
+}
+
+.drag-handle {
+  cursor: grabbing;
+  display: flex;
+  align-items: center;
+}
+
+.text-container {
+  overflow: auto;
+  white-space: nowrap;
+  max-width: 50vw;
+  display: inline-block;
+  color: black;
+  padding: 5px;
+  padding-bottom: 0;
+}
+
+.text-container > * {
+  margin-bottom: 7px;
+}
+
+.success-btn.show {
+  display: initial;
+}
+
+.hostname-select {
+  margin-bottom: 0;
+  max-width: 350px;
+  padding: 5px;
+  /* On dark mode websites, the select menu automatically becomes dark, which looks
+  odd inside the white container. So we force the background and color to be
+  white and black respectively */
+  background: white;
+  color: black;
+}
+
+.selector-container {
+  font-size: 110%;
+  width: 400px;
+  height: 40px;
+}
+
+.selector-container.visible {
+  animation: fadein 0.5s linear forwards;
+}
+
+.selector-container.hidden {
+  opacity: 0.5;
+}
+
+.selector-container .loading-text-elm, .selector-container .selector-text-elm {
+  display: none;
+}
+
+.selector-container.hidden .loading-text-elm {
+  display: block;
+}
+
+.selector-container:not(.hidden) .selector-text-elm {
+  display: flex;
+  align-items: center;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
